@@ -86,6 +86,14 @@ class GuestSecurityTest {
             client.get().uri("/api/v1/public/listings/ai/nearby-places/search?keyword=school").exchange().expectStatus().isOk();
             client.get().uri("/api/v1/admin/nearby-scans").exchange().expectStatus().isUnauthorized();
             client.post().uri("/api/v1/admin/listings/room/nearby-scans").exchange().expectStatus().isUnauthorized();
+            client.get().uri("/api/v1/ai/price/area/defaults?wardId=1&category=ROOM").exchange().expectStatus().isOk();
+            client.get().uri("/api/v1/ai/price/area/estimate?wardId=1&category=ROOM&areaM2=25").exchange().expectStatus().isOk();
+            client.post().uri("/api/v1/ai/price/area/defaults").exchange().expectStatus().isUnauthorized();
+            client.post().uri("/api/v1/ai/price/area/estimate").exchange().expectStatus().isUnauthorized();
+            client.get().uri("/api/v1/ai/price/area").exchange().expectStatus().isUnauthorized();
+            client.get().uri("/api/v1/ai/price/area/other").exchange().expectStatus().isUnauthorized();
+            client.post().uri("/api/v1/ai/price/estimate").exchange().expectStatus().isUnauthorized();
+            client.get().uri("/api/v1/ai/price/model-info").exchange().expectStatus().isUnauthorized();
             client.get().uri("/api/v1/ai/agent/conversations").exchange().expectStatus().isUnauthorized();
             client.post().uri("/api/v1/ai/agent/ask").exchange().expectStatus().isUnauthorized();
             client.get().uri("/api/v1/admin/ai/knowledge/documents").exchange().expectStatus().isUnauthorized();

@@ -55,6 +55,7 @@ public class SecurityConfig {
                         .pathMatchers(API_V1_PREFIX + "/ai/guest/agent/**").permitAll()
                         .pathMatchers(HttpMethod.POST, API_V1_PREFIX + "/ai/property-search").permitAll()
                         .pathMatchers(HttpMethod.GET, API_V1_PREFIX + "/ai/property-search/suggestions").permitAll()
+                        .pathMatchers(HttpMethod.GET, API_V1_PREFIX + "/ai/price/area/defaults", API_V1_PREFIX + "/ai/price/area/estimate").permitAll()
                         // SePay signs the server-to-server notification with its configured IPN secret.
                         .pathMatchers(HttpMethod.POST, API_V1_PREFIX + "/membership/sepay/ipn").permitAll()
                         .pathMatchers(HttpMethod.GET, API_V1_PREFIX + "/listings/me").authenticated()
